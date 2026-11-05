@@ -1,0 +1,10 @@
+.lake/
+*.olean
+*.ilean
+*.o
+*.a
+*.so
+*.dll
+*.dylib
+/results/
+*.csv

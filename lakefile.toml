@@ -1,0 +1,17 @@
+name = "lean-graph-assessment-template"
+version = "0.1.0"
+defaultTargets = ["LeanGraphAssessment"]
+
+[[lean_lib]]
+name = "LeanGraphAssessment"
+
+[[lean_exe]]
+name = "benchmarks"
+root = "Benchmarks"
+
+[[lean_lib]]
+name = "BenchmarkReporting"
+
+[[lean_exe]]
+name = "reportingTests"
+root = "BenchmarkReporting.Tests"
