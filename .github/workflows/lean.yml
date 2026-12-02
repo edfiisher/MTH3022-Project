@@ -37,5 +37,11 @@ jobs:
           lake exe colouringExperiments
           python3 analysis/reference_experiment.py --compare results/relabellings-lean.csv
           python3 analysis/representation_experiment.py --compare results/representations-lean.csv
+      - name: Independent structural checks
+        run: |
+          python3 analysis/structural_checks.py
+          python3 analysis/transport_checks.py
+      - name: Compile structural theorem drafts and witness
+        run: lake env lean LeanGraphAssessment/StructuralTheory.lean
       - name: Fast reporting tests with temporary datasets
         run: lake exe reportingTests
