@@ -1,0 +1,16 @@
+'ColouringLab.aFreeCandidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColouringLab.chooseFrom_findsFree' depends on axioms: [propext, Quot.sound]
+'ColouringLab.chooseColour_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColouringLab.inspectEntries_count' depends on axioms: [propext]
+'ColouringLab.chooseFrom_count' does not depend on any axioms
+'ColouringLab.greedy_inspections' depends on axioms: [propext]
+'ColouringLab.runGreedy_inspections' depends on axioms: [propext]
+'ColouringLab.runGreedy_all_inspections' depends on axioms: [propext]
+'ColouringLab.runGreedy_permutation_inspections' depends on axioms: [propext, Quot.sound]
+'ColouringLab.chooseFrom_range_tests' depends on axioms: [propext, Quot.sound]
+'ColouringLab.chooseColour_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColouringLab.inspectEntries_preserves_tests' does not depend on any axioms
+'ColouringLab.greedy_tests_assignmentBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColouringLab.runGreedy_final_colour_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColouringLab.greedy_transport_profile' depends on axioms: [propext, Quot.sound]
+'ColouringLab.runGreedy_transport_profile' depends on axioms: [propext, Quot.sound]

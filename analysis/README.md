@@ -88,3 +88,6 @@ For the new experiments run `node analysis/extended_checks.js`. The raw CSV, sum
 
 ## Final verification and report resources
 See [FINAL-REPORT-RESOURCES.md](FINAL-REPORT-RESOURCES.md) (finding-to-evidence map, critical review, scope and consolidated commands), [COMPLEXITY.md](COMPLEXITY.md), [AI-ERROR-LOG.md](AI-ERROR-LOG.md), references.bib. Sensitivity data and figure regenerate with `node analysis/sensitivity.js`. Current Lean and timing status is provisional after the student-reported passing 5c217a7 baseline. Run `bash analysis/verify-final.sh` with pipefail and capture logs before submission. Do not submit a failing proof as verified.
+
+## Closing resources (current)
+[Final verification](FINAL-VERIFICATION.md) • [Claim/evidence matrix](CLAIM-EVIDENCE.md) • [Learning guide](LEARNING-GUIDE.md) • [Submission procedure](SUBMISSION.md) • [AI evidence](../ai-evidence/README.md). No executable or proof changes in closure documentation. See artifact manifest for the three preserved primary native sessions and exact SHA-256 values.
