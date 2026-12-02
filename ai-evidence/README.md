@@ -9,7 +9,7 @@ Assessment: MTH3022 summative project, AI-Integrated. This folder is a record of
 | [AI error log](../analysis/AI-ERROR-LOG.md) | Significant errors, corrections, research decisions, successful/unsuccessful verification. |
 | [Claim/evidence matrix](../analysis/CLAIM-EVIDENCE.md) | Exact formal and empirical support and boundaries. |
 | [Verification register](../analysis/FINAL-VERIFICATION.md) | Build IDs, audit dependencies, native data and artifact hashes. |
-| [Initial 5 November register](https://github.com/edfiisher/MTH3022-Project) | Earlier file MTH3022_GenAI_Use_Record_Draft.docx in student's library, not attached here or reproduced as a verbatim transcript. Student should place original in originals/ if relevant. |
+| Initial 5 November register | Earlier file MTH3022_GenAI_Use_Record_Draft.docx in student's library, not attached here or reproduced as a verbatim transcript. Student should place original in originals/ if relevant. |
 | originals/ | Student to add actual chat export/copied relevant conversations, outputs/screenshots and earlier register. No invented evidence. |
 
 AI tool: ChatGPT (initial record describes ChatGPT; later exchanges include tool-assisted GitHub, Python, JS and Lean Actions). Direct AI contributions: code, proof development, data analysis, figures and documentation in commit history. Indirect uses: scope, project planning, literature suggestions, debugging, interpretation and examiner feedback. The full student report must be written independently; no claims of personal understanding or evaluation are supplied here. Original outputs are required in addition to summaries where accessible; see assessment brief pp. 2–5. The record is intentionally factual and does not invent missing exchanges or feedback.

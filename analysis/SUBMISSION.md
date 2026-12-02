@@ -23,20 +23,11 @@ gh run view "$RUN" --json headSha,conclusion,url
 # Existing results/ must be moved OUT of the repo before download.
 if test -d results; then mv results "../results-backup-$(date +%Y%m%d%H%M%S)"; fi
 mkdir -p results
-gh run download "$RUN" -D results
-# gh run download with no -n places each artifact in a named subdirectory.
-# Move the single full verification artifact's contents to the root:
-python3 - <<'PY'
-from pathlib import Path
-r=Path('results')
-d=list(r.glob('final-technical-results-*'))
-if len(d)!=1 or not d[0].is_dir(): raise SystemExit('Expected exactly one full verification artifact')
-for p in d[0].iterdir():
-    target=r/p.name
-    if target.exists(): raise SystemExit('Destination conflict: '+str(target))
-    p.rename(target)
-d[0].rmdir()
-PY
+# Select the named nonexpired artifact explicitly, avoiding ambiguous directory layout.
+NAME=$(gh api "repos/edfiisher/MTH3022-Project/actions/runs/$RUN/artifacts" \
+  --jq '[.artifacts[] | select(.expired == false and (.name | startswith("final-technical-results-")))] | sort_by(.created_at) | last | .name')
+test -n "$NAME" && test "$NAME" != null
+gh run download "$RUN" -n "$NAME" -D results
 test "$(cat results/final-verified-commit.txt)" = "$HEAD"
 test "$(cat results/baseline-verified-commit.txt)" = "$HEAD"
 # Preserve all three original sessions under results/history/:
