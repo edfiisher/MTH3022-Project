@@ -45,12 +45,13 @@ jobs:
         run: |
           node analysis/extended_checks.js
           node analysis/sensitivity.js
+          node analysis/native_summary.js
           git diff --exit-code -- analysis/data analysis/figures
           python3 analysis/independent_checks.py
       - name: Compile and audit verified structural and final-colour theorems
         run: |
           set -o pipefail
-          lake build +LeanGraphAssessment.FinalColourIdentity
+          lake build +LeanGraphAssessment.RepresentationTheory
           lake env lean analysis/lean-audit/Axioms.lean | tee axioms.log
           python3 analysis/audit_axioms.py axioms.log
       - name: Fast reporting tests with temporary datasets

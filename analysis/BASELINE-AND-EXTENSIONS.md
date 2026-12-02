@@ -1,4 +1,6 @@
 # Baseline and mathematical extensions (AI-assisted, working research notes)
+
+> Historical stage record. Current compilation, proof, axiom, timing and packaging evidence is in [FINAL-VERIFICATION.md](FINAL-VERIFICATION.md). The final-colour proof has been promoted to LeanGraphAssessment/FinalColourIdentity.lean; general transport proof compiled in final technical run #2.
 ## Verified baseline and provenance
 Exact baseline: 5c217a70c50efe7d736cff7412fba551d38c043f. Student confirms Actions #14 and #15 passed on this commit; the connector returned no run records, so individual job logs were not independently inspected. On the condition those runs completed the checked-in workflow successfully, the following are compiler-verified at that exact commit:
 - lake build: supplied graph/greedy/observer/visualisation imports and ColouringOrders; Welsh–Powell and smallest-last concrete order, permutation, properness, colour-count and boundary regressions.

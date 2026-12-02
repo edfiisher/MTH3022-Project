@@ -1,5 +1,7 @@
 # Coursework investigation notes (AI-assisted, not report text)
 
+**Current verification:** see [FINAL-VERIFICATION.md](FINAL-VERIFICATION.md) for directly verified build/log evidence, general Lean theorems, two measured timing runs, and submission steps. Earlier stage status descriptions are historical.
+
 ## Reproduce
 
 From the repository root, with the pinned Lean toolchain:

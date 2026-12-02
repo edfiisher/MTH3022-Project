@@ -21,7 +21,7 @@ root = "BenchmarkReporting.Tests"
 name = "colouringExperiments"
 root = "ColouringExperiments"
 
-# Optional native experiment; not in defaultTargets, pending first compilation.
+# Native matched-representation experiment; verified in Actions run 46957088311.
 [[lean_exe]]
 name = "representationTimings"
 root = "RepresentationTimings"

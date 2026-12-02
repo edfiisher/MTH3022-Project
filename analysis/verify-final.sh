@@ -13,7 +13,7 @@ mkdir -p results
   lscpu
 } >results/environment.txt 2>&1
 lake build
-lake build benchmarks colouringExperiments +LeanGraphAssessment.FinalColourIdentity
+lake build benchmarks colouringExperiments +LeanGraphAssessment.RepresentationTheory
 lake exe reportingTests
 lake exe colouringExperiments
 python3 analysis/reference_experiment.py --compare results/relabellings-lean.csv
@@ -23,17 +23,13 @@ python3 analysis/transport_checks.py
 python3 analysis/independent_checks.py
 node analysis/extended_checks.js
 node analysis/sensitivity.js
+node analysis/native_summary.js
 git diff --exit-code -- analysis/data analysis/figures
 lake env lean analysis/lean-audit/Axioms.lean 2>&1 | tee results/axioms-baseline.log
 python3 analysis/audit_axioms.py results/axioms-baseline.log
 git rev-parse HEAD > results/baseline-verified-commit.txt
-# Transport theorem is a full-statement attempt, checked separately from the certified baseline.
+# All principal Lean theorems are now included in the mandatory build and axiom audit.
 status=0
-if lake env lean LeanGraphAssessment/RepresentationTheory.lean 2>&1 | tee results/transport-proof.log; then
-  :
-else
-  status=1
-fi
 if lake build representationTimings 2>&1 | tee results/native-build.log; then
   if lake exe representationTimings 2>&1 | tee results/native-run.log; then
     python3 analysis/timing_analysis.py || status=1

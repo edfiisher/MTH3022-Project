@@ -1,6 +1,6 @@
 import LeanGraphAssessment.Visualisation
 import LeanGraphAssessment.ColouringOrders
-import LeanGraphAssessment.FinalColourIdentity
+import LeanGraphAssessment.RepresentationTheory
 
 /-! Start here: edit the graph and orders, then inspect each result in Infoview.
 Supplied definitions and reference checks live in LeanGraphAssessment/.

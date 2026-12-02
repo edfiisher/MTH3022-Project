@@ -1,4 +1,4 @@
-import LeanGraphAssessment.FinalColourIdentity
+import LeanGraphAssessment.RepresentationTheory
 
 #print axioms ColouringLab.aFreeCandidate
 #print axioms ColouringLab.chooseFrom_findsFree
@@ -15,3 +15,6 @@ import LeanGraphAssessment.FinalColourIdentity
 #print axioms ColouringLab.greedy_tests_assignmentBudget
 
 #print axioms ColouringLab.runGreedy_final_colour_tests
+
+#print axioms ColouringLab.greedy_transport_profile
+#print axioms ColouringLab.runGreedy_transport_profile

@@ -3,7 +3,7 @@ import LeanGraphAssessment.StrategyTimings
 
 open ColouringLab
 
--- Optional native executable; compile and validate before interpreting data.
+-- Native executable; compile and validate predictions before measuring.
 -- Complete tripartite graph with equal parts, changing only row order in C.
 def tripartiteRows (m : Nat) (interleaved : Bool) : FinGraph (3*m) :=
   let rows := ((List.finRange (3*m)).map (fun v =>

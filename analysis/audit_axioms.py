@@ -5,7 +5,7 @@ import pathlib
 import re
 import sys
 
-EXPECTED = ["aFreeCandidate","chooseFrom_findsFree","chooseColour_spec","inspectEntries_count","chooseFrom_count","greedy_inspections","runGreedy_inspections","runGreedy_all_inspections","runGreedy_permutation_inspections","chooseFrom_range_tests","chooseColour_tests","inspectEntries_preserves_tests","greedy_tests_assignmentBudget","runGreedy_final_colour_tests"]
+EXPECTED = ["aFreeCandidate","chooseFrom_findsFree","chooseColour_spec","inspectEntries_count","chooseFrom_count","greedy_inspections","runGreedy_inspections","runGreedy_all_inspections","runGreedy_permutation_inspections","chooseFrom_range_tests","chooseColour_tests","inspectEntries_preserves_tests","greedy_tests_assignmentBudget","runGreedy_final_colour_tests","greedy_transport_profile","runGreedy_transport_profile"]
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 
 def verify(log, expected):

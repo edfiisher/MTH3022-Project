@@ -19,7 +19,7 @@ private theorem inspectEntries_profile_form {n : Nat} (v : Verts n)
     cases h : s.colouring w <;>
       simp only [inspectEntries, h] <;>
       rw [ih] <;>
-      simp [profile, List.filterMap, h, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+      simp [profile, List.filterMap, h, Nat.add_comm, Nat.add_left_comm]
 
 private theorem filterMap_transport {n : Nat} (f : Verts n → Verts n)
     (s t : State n profile) (h : TransportedState f s t)
