@@ -1,4 +1,7 @@
 import LeanGraphAssessment.ColouringOrders
+import LeanGraphAssessment.MembershipObserver
+import LeanGraphAssessment.ColouringTheory
+import LeanGraphAssessment.StrategyTimings
 
 namespace ColouringLab
 
@@ -82,11 +85,42 @@ example : coloursUsed (runGreedy ignore (crownGraph 4) crown4BadOrder).colouring
 example : proper (crownGraph 4) (runGreedy ignore (crownGraph 4) crown4BadOrder).colouring := by decide
 example : coloursUsed (runGreedy ignore (crownGraph 4) (List.finRange 8)).colouring = 2 := by decide
 
+/-- Hold vertex order fixed and change only the adjacency-list representation. -/
+def representationRows {n : Nat} (family : String) (G : FinGraph n) : Array String := Id.run do
+  let mut rows : Array String := #[]
+  let R := reverseNeighbourRows G
+  for order in allOrders (List.finRange n) do
+    let original := runGreedy profile G order
+    let reversed := runGreedy profile R order
+    let comparisons := (runGreedy membershipProfile G order).observation.comparisons
+    let reversedComparisons := (runGreedy membershipProfile R order).observation.comparisons
+    let fields := [family, orderText order,
+      toString (display original.colouring == display reversed.colouring),
+      toString (original.observation == reversed.observation),
+      toString comparisons, toString reversedComparisons]
+    rows := rows.push (String.intercalate "," fields)
+  return rows
+
 end ColouringLab
 
 open ColouringLab
 
-def main : IO Unit := do
+def runTimings : IO Unit := do
+  let mut rows := #["family,n,adjacency_entries,algorithm,phase,batch,sample,elapsed_ns,median_batch_ns"]
+  for n in [32, 64, 128] do
+    rows := rows ++ (← strategyTimingRows "path" (path n))
+  for m in [8, 16, 32] do
+    rows := rows ++ (← strategyTimingRows "crown" (crownGraph m))
+  for n in [16, 32, 64] do
+    rows := rows ++ (← strategyTimingRows "complete" (complete n))
+  IO.FS.createDirAll "results"
+  IO.FS.writeFile "results/strategy-timings.csv" (String.intercalate "\n" rows.toList ++ "\n")
+  IO.FS.writeFile "results/strategy-timing-toolchain.txt" (← IO.FS.readFile "lean-toolchain")
+  IO.println s!"Wrote {rows.size - 1} timing rows."
+
+def main (args : List String) : IO Unit := do
+  if args == ["--timings"] then
+    return ← runTimings
   let mut rows := #["family,n,relabel_id,new_to_old,algorithm,colour_order,colours,starts,inspections,tests,assignments"]
   rows := rows ++ relabellingRows "template5" graph
   rows := rows ++ relabellingRows "path6" (path 6)
@@ -99,3 +133,11 @@ def main : IO Unit := do
   IO.FS.createDirAll "results"
   IO.FS.writeFile "results/relabellings-lean.csv" (String.intercalate "\n" rows.toList ++ "\n")
   IO.println s!"Wrote {rows.size - 1} experiment rows to results/relabellings-lean.csv"
+
+  let mut reprRows := #["family,order,same_colouring,same_profile,original_comparisons,reversed_comparisons"]
+  reprRows := reprRows ++ representationRows "template5" graph
+  reprRows := reprRows ++ representationRows "path6" (path 6)
+  reprRows := reprRows ++ representationRows "star6" (starGraph 6)
+  reprRows := reprRows ++ representationRows "crown6" (crownGraph 3)
+  reprRows := reprRows ++ representationRows "complete6" (complete 6)
+  IO.FS.writeFile "results/representations-lean.csv" (String.intercalate "\n" reprRows.toList ++ "\n")
