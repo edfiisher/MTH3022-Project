@@ -2,6 +2,8 @@
 # Execute from the repository root. Retain every diagnostic. No hidden success.
 set -euo pipefail
 mkdir -p results
+# Invalidate stale success markers before a new verification attempt.
+rm -f results/baseline-verified-commit.txt results/final-verified-commit.txt
 {
   git rev-parse HEAD
   git status --short
@@ -25,6 +27,8 @@ node analysis/extended_checks.js
 node analysis/sensitivity.js
 node analysis/native_summary.js
 git diff --exit-code -- analysis/data analysis/figures
+# Reject unexpected untracked generated analysis outputs as well.
+test -z "$(git ls-files --others --exclude-standard -- analysis/data analysis/figures)"
 lake env lean analysis/lean-audit/Axioms.lean 2>&1 | tee results/axioms-baseline.log
 python3 analysis/audit_axioms.py results/axioms-baseline.log
 git rev-parse HEAD > results/baseline-verified-commit.txt

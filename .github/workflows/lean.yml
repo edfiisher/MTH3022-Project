@@ -30,7 +30,7 @@ jobs:
         run: lake build
       - name: Compile the native benchmark harness (do not run timings)
         run: lake build benchmarks
-      - name: Build coursework experiment and check proof drafts
+      - name: Build coursework experiment and check formal results
         run: lake build colouringExperiments
       - name: Reproduce exhaustive datasets and cross-check
         run: |
