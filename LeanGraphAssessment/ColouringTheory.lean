@@ -28,13 +28,19 @@ theorem chooseFrom_range_tests {n : Nat} (used : List Nat)
       have stepCount :
           (testColour used start state).2.observation.tests =
             state.observation.tests + 1 := rfl
-      have rec := ih (start := start+1)
+      have ihResult := ih (start := start+1)
         (state := (testColour used start state).2) freeTail
-      rw [stepCount] at rec
+      rw [stepCount] at ihResult
       simp only [chooseFrom, ht, if_true]
       omega
-    · simp [chooseFrom, testColour, profile, occupied,
-        Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+    · have ht : (testColour used start state).1 = false := by
+        simp [testColour, occupied]
+      have stepCount :
+          (testColour used start state).2.observation.tests =
+            state.observation.tests + 1 := rfl
+      simp only [chooseFrom, ht, Bool.false_eq_true, if_false]
+      rw [stepCount]
+      omega
 
 /-- For the actual greedy colour selection (starting at zero),
     selecting colour k requires exactly k+1 test events. -/
