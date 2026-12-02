@@ -2,11 +2,26 @@ import LeanGraphAssessment.Observers
 
 namespace ColouringLab
 
-/-- Welsh-Powell: descending degree, breaking ties by smaller vertex ID. -/
+/-- Insert into a sorted list using a decidable Boolean comparison.
+    Explicit structural recursion permits kernel reduction in concrete tests. -/
+private def wpInsert {α : Type} (before : α → α → Bool) (x : α) :
+    List α → List α
+  | [] => [x]
+  | y :: ys => if before x y then x :: y :: ys else y :: wpInsert before x ys
+
+/-- Transparent insertion sort; order construction has quadratic worst-case
+    comparison count. The underlying degree computation also has a cost. -/
+private def wpSort {α : Type} (before : α → α → Bool) : List α → List α
+  | [] => []
+  | x :: xs => wpInsert before x (wpSort before xs)
+
+/-- Welsh-Powell: descending degree, breaking ties by smaller vertex ID.
+    Cache each degree once before sorting. -/
 def welshPowellOrder {n : Nat} (G : FinGraph n) : List (Verts n) :=
-  (List.finRange n).mergeSort (fun u v =>
-    if G.outDegree u = G.outDegree v then decide (u.val ≤ v.val)
-    else decide (G.outDegree u > G.outDegree v))
+  let degrees := (List.finRange n).map (fun v => (v, G.outDegree v))
+  (wpSort (fun u v =>
+    if u.2 = v.2 then decide (u.1.val ≤ v.1.val)
+    else decide (u.2 > v.2)) degrees).map Prod.fst
 
 /-- Degree in the subgraph induced by the remaining vertices. -/
 def remainingDegree {n : Nat} (G : FinGraph n)
