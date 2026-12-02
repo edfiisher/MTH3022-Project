@@ -2,6 +2,9 @@ name: Lean build
 
 on:
   pull_request:
+  workflow_dispatch:
+  push:
+    branches: [coursework-colouring-orders]
 
 permissions:
   contents: read
@@ -33,6 +36,6 @@ jobs:
         run: |
           lake exe colouringExperiments
           python3 analysis/reference_experiment.py --compare results/relabellings-lean.csv
-          python3 analysis/representation_experiment.py
+          python3 analysis/representation_experiment.py --compare results/representations-lean.csv
       - name: Fast reporting tests with temporary datasets
         run: lake exe reportingTests
