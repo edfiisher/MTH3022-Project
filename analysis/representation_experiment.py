@@ -1,4 +1,5 @@
 """Reference experiment: reverse each neighbour row, fixing the vertex order."""
+import argparse
 import csv
 from itertools import permutations
 from pathlib import Path
@@ -25,6 +26,9 @@ def run(rows, order):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--compare', type=Path, required=False)
+    args = parser.parse_args()
     out = Path('results/representations-python.csv')
     out.parent.mkdir(exist_ok=True)
     with out.open('w', newline='') as f:
@@ -41,11 +45,17 @@ def main():
                 total += 1
                 changed += a[2] != b[2]
             print(f'{name}: {changed}/{total} orders change the comparison count')
-    lean = Path('results/representations-lean.csv')
-    if lean.exists():
+    if args.compare is not None:
+        lean = args.compare
         def read(path):
             with path.open(newline='') as f:
-                return {(r['family'],r['order']):r for r in csv.DictReader(f)}
+                result = {}
+                for r in csv.DictReader(f):
+                    key = (r['family'], r['order'])
+                    if key in result:
+                        raise ValueError(f'Duplicate representation row: {key}')
+                    result[key] = r
+                return result
         assert read(lean) == read(out), 'Lean/reference mismatch'
         print('Exact agreement with Lean representation results.')
 
