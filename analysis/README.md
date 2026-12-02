@@ -13,10 +13,7 @@ python3 analysis/representation_experiment.py --compare results/representations-
 lake exe colouringExperiments --timings
 ```
 
-The Lean builds, Lean datasets, cross-language comparisons and native timings
-remain pending compiler verification. The Python reference has actually been
-executed independently and its aggregate output is in relabellings-summary.csv.
-No claim of a verified Lean theorem should be made until the compiler passes.
+Baseline 5c217a70c50efe7d736cff7412fba551d38c043f: the student reports Actions #14 and #15 passed. See BASELINE-AND-EXTENSIONS.md for the exact workflow coverage and verification limits; raw logs have not been retrieved by the AI. Native timing results remain outstanding. The committed Python aggregate results are in relabellings-summary.csv.
 
 The full reference data has 132,480 rows: 44,160 permutations, each tested by
 three algorithms. These are permutations, not distinct labelled graphs:
@@ -53,9 +50,7 @@ write the report independently.
    not a new theorem. All reference cases agree with this invariant.
 2. New candidate-test identity: selecting zero-based colour k takes k+1 tests,
    since candidates are tried consecutively starting at zero. On a complete
-   vertex permutation this yields T = n + sum_v c(v). The local Lean proof
-   draft is ColouringTheory.lean; a full final-colouring formalisation is
-   still outstanding.
+   vertex permutation this yields T = n + sum_v c(v). The local Lean proof is in ColouringTheory.lean, and the general assignment-budget theorem is in StructuralTheory.lean; both were in the reported passing baseline. The final-colouring bridge has a separate unverified proof attempt in analysis/lean-drafts.
 3. Star K_(1,m), m >= 2: if the centre is processed first, it gets 0 and all
    leaves get 1, so T = 2m+1. Otherwise the centre gets 1 and all leaves 0,
    giving T = m+2. All orders use two colours. Welsh-Powell always processes
@@ -71,7 +66,7 @@ write the report independently.
    the chosen tie-break. Formal witness for m=4 included; general proof not
    yet formalised.
 5. Smallest-last used two colours on every tested crown relabelling for m=3,4.
-   This is an experimental finding, not yet a general Lean theorem.
+   The general paper proof, covering all sizes and tie choices, is in STRUCTURAL-INVESTIGATION.md; not yet a general Lean theorem.
 6. The supplied five-vertex graph, original order [0,1,2,3,4], has the same
    colouring and standard event counts with reversed neighbour rows, yet
    the modeled short-circuit equality comparisons change from 13 to 12.
@@ -87,5 +82,4 @@ implementation recomputes remaining degrees and uses list membership; its
 timings cannot be interpreted as the best achievable complexity of the abstract
 algorithm. Separately measure preprocessing and greedy work.
 
-The next priority is compile/debug, then examine native data and pursue general
-formal results (rather than adding many more unrelated features).
+For the new experiments run `node analysis/extended_checks.js`. The raw CSV, summary CSV and SVG are committed. See BASELINE-AND-EXTENSIONS.md for proofs of minimality, the two-cycle family probability, and a consolidated native verification/timing protocol.

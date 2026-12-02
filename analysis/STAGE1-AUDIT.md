@@ -1,5 +1,7 @@
 # Stage 1 audit (2026-12-02; AI-assisted working evidence)
 
+Historical record: the original compiler blocker below was subsequently resolved according to the student's report of successful Actions #14 and #15 at 5c217a7. See BASELINE-AND-EXTENSIONS.md for current status. Do not treat historical outstanding items as the current baseline.
+
 Baseline: 63ee09a886167773dc431b276b79a0664689eb38.
 Lecture Algorithms 4.6 and 4.9 agree with the ordering implementations for simple undirected graphs. Numerical ID tie-breaking is an implementation choice. Both use the supplied greedy engine. Static review is not compiler verification.
 
