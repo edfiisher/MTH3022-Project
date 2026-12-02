@@ -1,0 +1,65 @@
+name: Final technical verification
+on:
+  push:
+    branches: [coursework-colouring-orders]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: final-technical-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  final:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Full verification and native measurements
+        run: |
+          set -o pipefail
+          mkdir -p results
+          bash analysis/verify-final.sh 2>&1 | tee results/full-verification.log
+      - name: Print measured summary tables and metadata
+        if: always()
+        run: |
+          for f in results/environment.txt results/representation-timing-summary.csv results/observer-overhead-summary.csv results/strategy-timings.csv; do
+            if test -f "$f"; then
+              echo "BEGIN $f"
+              cat "$f"
+              echo "END $f"
+            fi
+          done
+      - name: Exercise submission packaging with synthetic evidence
+        if: success()
+        run: |
+          mkdir -p .packaging-test-evidence
+          printf '%s\n' 'SYNTHETIC CI FIXTURE ONLY; student must supply actual AI evidence.' > .packaging-test-evidence/fixture.txt
+          python3 analysis/package_submission.py "$RUNNER_TEMP/test-submission.zip" .packaging-test-evidence
+          python3 - "$RUNNER_TEMP/test-submission.zip" <<'PY'
+          import sys,zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              assert z.testzip() is None
+              names=set(z.namelist())
+              assert '.packaging-test-evidence/fixture.txt' in names
+              assert 'results/representation-timings.csv' in names
+              assert 'results/observer-overheads.csv' in names
+              assert 'results/strategy-timings.csv' in names
+              assert not any(n.startswith(('.git/','.lake/')) for n in names)
+              print('Synthetic package test passed; not a submission archive.')
+          PY
+          rm -rf .packaging-test-evidence
+      - name: Retain measurements and verification logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-technical-results-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 90
