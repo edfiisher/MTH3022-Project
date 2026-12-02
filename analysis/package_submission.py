@@ -23,6 +23,10 @@ required = [
     'results/representations-lean.csv', 'results/representations-python.csv',
     'results/environment.txt', 'results/axioms-baseline.log',
     'results/full-verification.log', 'results/baseline-verified-commit.txt',
+    'results/final-verified-commit.txt', 'results/representation-timings.csv',
+    'results/observer-overheads.csv', 'results/strategy-timings.csv',
+    'results/native-paired-timing.svg', 'results/representation-timing-summary.csv',
+    'results/observer-overhead-summary.csv',
     'analysis/data/extended.csv', 'analysis/data/sensitivity.csv',
     'analysis/figures/joined-cycle-failure.svg',
 ]
@@ -30,8 +34,8 @@ for name in required:
     if not (root/name).is_file():
         raise SystemExit('Missing required evidence: '+name)
 head = subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
-if (root/'results/baseline-verified-commit.txt').read_text().strip() != head:
-    raise SystemExit('Baseline evidence does not match current commit; rerun final verification.')
+if any((root/'results'/name).read_text().strip() != head for name in ('baseline-verified-commit.txt','final-verified-commit.txt')):
+    raise SystemExit('Verification evidence does not match current commit; rerun final verification.')
 if subprocess.run(['git','diff','--quiet']).returncode or subprocess.run(['git','diff','--cached','--quiet']).returncode:
     raise SystemExit('Tracked source modified since checkout; commit and rerun verification.')
 # Optional native result files must exist if discussed in the report.
@@ -41,7 +45,7 @@ for p in files:
         raise SystemExit('Missing, symlink or external path: '+str(p))
     if any(part in {'.git','.lake','__pycache__'} for part in p.relative_to(root).parts):
         raise SystemExit('Unexpected archive path: '+str(p))
-if dest in files:
+if dest in files or root in dest.parents:
     raise SystemExit('Choose output ZIP outside tracked/evidence directories.')
 with zipfile.ZipFile(dest,'w',compression=zipfile.ZIP_DEFLATED) as z:
     for p in sorted(files):

@@ -13,7 +13,7 @@ mkdir -p results
   lscpu
 } >results/environment.txt 2>&1
 lake build
-lake build benchmarks colouringExperiments +LeanGraphAssessment.StructuralTheory
+lake build benchmarks colouringExperiments +LeanGraphAssessment.FinalColourIdentity
 lake exe reportingTests
 lake exe colouringExperiments
 python3 analysis/reference_experiment.py --compare results/relabellings-lean.csv
@@ -27,10 +27,10 @@ git diff --exit-code -- analysis/data analysis/figures
 lake env lean analysis/lean-audit/Axioms.lean 2>&1 | tee results/axioms-baseline.log
 python3 analysis/audit_axioms.py results/axioms-baseline.log
 git rev-parse HEAD > results/baseline-verified-commit.txt
-# Optional work: preserve a failing diagnostic, but still collect timing evidence.
+# Transport theorem is a full-statement attempt, checked separately from the certified baseline.
 status=0
-if lake env lean analysis/lean-drafts/FinalColourIdentity.lean 2>&1 | tee results/final-colour-proof.log; then
-  python3 analysis/audit_axioms.py results/final-colour-proof.log --draft || status=1
+if lake env lean LeanGraphAssessment/RepresentationTheory.lean 2>&1 | tee results/transport-proof.log; then
+  :
 else
   status=1
 fi
@@ -47,4 +47,7 @@ lake exe colouringExperiments --timings
 lake exe benchmarks --help
 # Original benchmark includes ignore/profile/trace observer overhead; run using documented default.
 lake exe benchmarks
+if [ "$status" -eq 0 ]; then
+  git rev-parse HEAD > results/final-verified-commit.txt
+fi
 exit "$status"

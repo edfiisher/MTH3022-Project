@@ -2,8 +2,8 @@ import LeanGraphAssessment.StructuralTheory
 
 namespace ColouringLab
 
--- Full-statement proof attempt, outside default build until checked.
--- No sorry or axiom declarations. Compiler diagnostics may require repairs.
+-- General final-colouring identity, first checked in Actions run 46957088311.
+-- Proof does not assume simple adjacency or a full vertex permutation.
 private def stepColour {n : Nat} (G : FinGraph n) (v : Verts n)
     (s : State n profile) : Nat :=
   let t := inspectNeighbours G v (startVertex v s)
@@ -34,7 +34,7 @@ private theorem chooseFrom_colour {n : Nat} (used candidates : List Nat)
     by_cases h : (testColour used k s).1 = true
     · simp only [chooseFrom, h, if_true]
       rw [ih] <;> rfl
-    · simp only [chooseFrom, h, if_false]
+    · simp only [chooseFrom, h]
       rfl
 
 private theorem step_self {n : Nat} (G : FinGraph n) (v : Verts n)
@@ -100,5 +100,3 @@ theorem runGreedy_final_colour_tests {n : Nat} (G : FinGraph n)
   simpa [s, runGreedy, profile] using ht
 
 end ColouringLab
-
-#print axioms ColouringLab.runGreedy_final_colour_tests

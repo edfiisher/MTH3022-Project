@@ -1,4 +1,4 @@
-import LeanGraphAssessment.StructuralTheory
+import LeanGraphAssessment.FinalColourIdentity
 
 #print axioms ColouringLab.aFreeCandidate
 #print axioms ColouringLab.chooseFrom_findsFree
@@ -13,3 +13,5 @@ import LeanGraphAssessment.StructuralTheory
 #print axioms ColouringLab.chooseColour_tests
 #print axioms ColouringLab.inspectEntries_preserves_tests
 #print axioms ColouringLab.greedy_tests_assignmentBudget
+
+#print axioms ColouringLab.runGreedy_final_colour_tests

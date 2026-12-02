@@ -29,7 +29,7 @@ jobs:
       - name: Print measured summary tables and metadata
         if: always()
         run: |
-          for f in results/environment.txt results/representation-timing-summary.csv results/observer-overhead-summary.csv results/strategy-timings.csv; do
+          for f in results/environment.txt results/representation-timing-summary.csv results/observer-overhead-summary.csv results/strategy-timings.csv results/representation-timings.csv results/observer-overheads.csv; do
             if test -f "$f"; then
               echo "BEGIN $f"
               cat "$f"
