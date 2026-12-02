@@ -9,7 +9,7 @@ lake build
 lake build colouringExperiments
 lake exe colouringExperiments
 python3 analysis/reference_experiment.py --compare results/relabellings-lean.csv
-python3 analysis/representation_experiment.py
+python3 analysis/representation_experiment.py --compare results/representations-lean.csv
 lake exe colouringExperiments --timings
 ```
 
