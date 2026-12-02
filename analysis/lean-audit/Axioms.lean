@@ -1,0 +1,15 @@
+import LeanGraphAssessment.StructuralTheory
+
+#print axioms ColouringLab.aFreeCandidate
+#print axioms ColouringLab.chooseFrom_findsFree
+#print axioms ColouringLab.chooseColour_spec
+#print axioms ColouringLab.inspectEntries_count
+#print axioms ColouringLab.chooseFrom_count
+#print axioms ColouringLab.greedy_inspections
+#print axioms ColouringLab.runGreedy_inspections
+#print axioms ColouringLab.runGreedy_all_inspections
+#print axioms ColouringLab.runGreedy_permutation_inspections
+#print axioms ColouringLab.chooseFrom_range_tests
+#print axioms ColouringLab.chooseColour_tests
+#print axioms ColouringLab.inspectEntries_preserves_tests
+#print axioms ColouringLab.greedy_tests_assignmentBudget

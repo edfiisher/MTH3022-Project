@@ -12,9 +12,9 @@ function sensitivity(){
   const s=rows.slice(1).map(x=>x.split(','));const totals={};for(const [f,n,p,seed,mode,N,k] of s){let key=[f,n,p,mode].join(',');let a=totals[key]??=[0,0];a[0]+=+N;a[1]+=+k}
   const summary=['family,n,p,policy,trials,failures',...Object.entries(totals).map(([k,v])=>[k,...v].join(','))].join('\n')+'\n';
   const pts=Object.entries(totals).filter(([k])=>k.startsWith('joined')&&k.endsWith('step')).map(([k,[N,f]])=>({n:+k.split(',')[1],N,f}));
-  const X=n=>75+(n-9)*21,Y=p=>310-p*2500;
+  const X=n=>75+(n-9)*21,Y=p=>310-p*2000;
   let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 375" width="650" height="375"><rect width="650" height="375" fill="white"/><g font-family="sans-serif" fill="#182230"><text x="30" y="26" font-size="17">Smallest-last failure on joined even cycles</text><text x="30" y="46" font-size="12">Three seed batches, 1,500 uniform-step runs per size; Wilson 95% intervals</text>';
-  for(const p of [0,.02,.04,.06,.08,.10])svg+=`<line x1="75" y1="${Y(p)}" x2="550" y2="${Y(p)}" stroke="#d9dfe4"/><text x="65" y="${Y(p)+4}" text-anchor="end" font-size="12">${(100*p).toFixed(0)}%</text>`;
+  for(const p of [0,.02,.04,.06,.08,.10,.12])svg+=`<line x1="75" y1="${Y(p)}" x2="550" y2="${Y(p)}" stroke="#d9dfe4"/><text x="65" y="${Y(p)+4}" text-anchor="end" font-size="12">${(100*p).toFixed(0)}%</text>`;
   svg+='<polyline fill="none" stroke="#16697a" stroke-width="2.5" points="'+Array.from({length:23},(_,i)=>`${X(i+9)},${Y(1/(2*(i+7)))}`).join(' ')+'"/>';
   for(const {n,N,f} of pts){let p=f/N,z=1.96,den=1+z*z/N,mid=(p+z*z/(2*N))/den,half=z*Math.sqrt(p*(1-p)/N+z*z/(4*N*N))/den;svg+=`<line x1="${X(n)}" x2="${X(n)}" y1="${Y(mid-half)}" y2="${Y(mid+half)}" stroke="#b34e20" stroke-width="2"/><circle cx="${X(n)}" cy="${Y(p)}" r="4.5" fill="#b34e20"/><text x="${X(n)}" y="330" text-anchor="middle" font-size="12">${n}</text>`}
   svg+='<text x="310" y="349" text-anchor="middle" font-size="12">Vertices n</text><text x="75" y="368" font-size="12" fill="#16697a">Curve: 1/[2(n−2)]</text><text x="310" y="368" font-size="12" fill="#b34e20">Points: observed frequency</text></g></svg>\n';

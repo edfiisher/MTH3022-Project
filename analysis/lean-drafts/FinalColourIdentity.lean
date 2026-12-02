@@ -33,8 +33,7 @@ private theorem chooseFrom_colour {n : Nat} (used candidates : List Nat)
   | cons k rest ih =>
     by_cases h : (testColour used k s).1 = true
     · simp only [chooseFrom, h, if_true]
-      rw [ih]
-      rfl
+      rw [ih] <;> rfl
     · simp only [chooseFrom, h, if_false]
       rfl
 
@@ -49,8 +48,7 @@ private theorem step_other {n : Nat} (G : FinGraph n) (v w : Verts n)
   simp only [stepState, assignColour, put, if_neg h, chooseColour]
   rw [chooseFrom_colour]
   unfold inspectNeighbours
-  rw [inspect_colour]
-  rfl
+  rw [inspect_colour] <;> rfl
 
 private theorem greedy_unvisited {n : Nat} (G : FinGraph n)
     (order : List (Verts n)) (s : State n profile) (w : Verts n)
@@ -79,8 +77,7 @@ private theorem budget_final {n : Nat} (G : FinGraph n)
         ((greedy G rest (stepState G v s)).colouring w).getD 0 + 1)).sum
     rw [ih (s := stepState G v s) hr]
     simp only [List.map_cons, List.sum_cons]
-    rw [greedy_unvisited G rest (stepState G v s) v hv, step_self]
-    rfl
+    rw [greedy_unvisited G rest (stepState G v s) v hv, step_self] <;> rfl
 
 private theorem sum_map_add_one {α : Type} (xs : List α) (f : α → Nat) :
     (xs.map (fun v => f v + 1)).sum = xs.length + (xs.map f).sum := by
@@ -103,3 +100,5 @@ theorem runGreedy_final_colour_tests {n : Nat} (G : FinGraph n)
   simpa [s, runGreedy, profile] using ht
 
 end ColouringLab
+
+#print axioms ColouringLab.runGreedy_final_colour_tests
