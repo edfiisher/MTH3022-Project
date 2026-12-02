@@ -96,7 +96,7 @@ def representationRows {n : Nat} (family : String) (G : FinGraph n) : Array Stri
     let reversedComparisons := (runGreedy membershipProfile R order).observation.comparisons
     let fields := [family, orderText order,
       toString (display original.colouring == display reversed.colouring),
-      toString (original.observation == reversed.observation),
+      toString (decide (original.observation = reversed.observation)),
       toString comparisons, toString reversedComparisons]
     rows := rows.push (String.intercalate "," fields)
   return rows
