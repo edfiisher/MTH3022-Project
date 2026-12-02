@@ -11,6 +11,8 @@ def containsComparisons (candidate : Nat) : List Nat → Nat
 structure MembershipProfile where
   usedRev : List Nat := []
   comparisons : Nat := 0
+  rejectedComparisons : Nat := 0
+  acceptedComparisons : Nat := 0
   deriving Repr
 
 /-- Reconstruct the ordered list of already-coloured neighbours from inspect
@@ -22,8 +24,11 @@ def membershipProfile {n : Nat} : Observer (Event n) where
   observe p e := match e with
     | .startVertex _ => {p with usedRev := []}
     | .inspect _ _ (some k) => {p with usedRev := k :: p.usedRev}
-    | .testColour k _ =>
-      {p with comparisons := p.comparisons + containsComparisons k p.usedRev.reverse}
+    | .testColour k occupied =>
+      let count := containsComparisons k p.usedRev.reverse
+      {p with comparisons := p.comparisons + count
+              rejectedComparisons := p.rejectedComparisons + (if occupied then count else 0)
+              acceptedComparisons := p.acceptedComparisons + (if occupied then 0 else count)}
     | _ => p
 
 def reverseNeighbourRows {n : Nat} (G : FinGraph n) : FinGraph n :=
@@ -37,5 +42,11 @@ example : (runGreedy profile graph order₁).observation =
     (runGreedy profile (reverseNeighbourRows graph) order₁).observation := by decide
 example : (runGreedy membershipProfile graph order₁).observation.comparisons = 13 := by decide
 example : (runGreedy membershipProfile (reverseNeighbourRows graph) order₁).observation.comparisons = 12 := by decide
+
+-- The final absent-colour scans contribute one comparison per undirected edge.
+example : (runGreedy membershipProfile graph order₁).observation.acceptedComparisons = 7 := by decide
+example : (runGreedy membershipProfile graph order₁).observation.rejectedComparisons = 6 := by decide
+example : (runGreedy membershipProfile (reverseNeighbourRows graph) order₁).observation.acceptedComparisons = 7 := by decide
+example : (runGreedy membershipProfile (reverseNeighbourRows graph) order₁).observation.rejectedComparisons = 5 := by decide
 
 end ColouringLab
