@@ -26,6 +26,7 @@ node analysis/sensitivity.js
 git diff --exit-code -- analysis/data analysis/figures
 lake env lean analysis/lean-audit/Axioms.lean 2>&1 | tee results/axioms-baseline.log
 python3 analysis/audit_axioms.py results/axioms-baseline.log
+git rev-parse HEAD > results/baseline-verified-commit.txt
 # Optional work: preserve a failing diagnostic, but still collect timing evidence.
 status=0
 if lake env lean analysis/lean-drafts/FinalColourIdentity.lean 2>&1 | tee results/final-colour-proof.log; then
@@ -35,7 +36,7 @@ else
 fi
 if lake build representationTimings 2>&1 | tee results/native-build.log; then
   if lake exe representationTimings 2>&1 | tee results/native-run.log; then
-    python3 analysis/independent_checks.py results/representation-timings.csv | tee results/representation-timing-summary.txt || status=1
+    python3 analysis/timing_analysis.py || status=1
   else
     status=1
   fi

@@ -22,13 +22,18 @@ required = [
     'results/relabellings-lean.csv', 'results/relabellings-python.csv',
     'results/representations-lean.csv', 'results/representations-python.csv',
     'results/environment.txt', 'results/axioms-baseline.log',
-    'results/full-verification.log',
+    'results/full-verification.log', 'results/baseline-verified-commit.txt',
     'analysis/data/extended.csv', 'analysis/data/sensitivity.csv',
     'analysis/figures/joined-cycle-failure.svg',
 ]
 for name in required:
     if not (root/name).is_file():
         raise SystemExit('Missing required evidence: '+name)
+head = subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+if (root/'results/baseline-verified-commit.txt').read_text().strip() != head:
+    raise SystemExit('Baseline evidence does not match current commit; rerun final verification.')
+if subprocess.run(['git','diff','--quiet']).returncode or subprocess.run(['git','diff','--cached','--quiet']).returncode:
+    raise SystemExit('Tracked source modified since checkout; commit and rerun verification.')
 # Optional native result files must exist if discussed in the report.
 # Never silently follow symlinks or archive build outputs.
 for p in files:
