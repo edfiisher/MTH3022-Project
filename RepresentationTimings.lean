@@ -29,7 +29,7 @@ def pairedRows (m : Nat) : IO (Array String) := do
   let q := (runGreedy profile high order).observation
   let ml := (runGreedy membershipProfile low order).observation
   let mh := (runGreedy membershipProfile high order).observation
-  if p != q || ml.comparisons != 3*m*m+4*m ||
+  if decide (p ≠ q) || ml.comparisons != 3*m*m+4*m ||
       mh.comparisons != 4*m*m+3*m ||
       ml.acceptedComparisons != 3*m*m || mh.acceptedComparisons != 3*m*m then
     throw (IO.userError "Observer prediction mismatch")

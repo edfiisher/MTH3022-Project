@@ -60,11 +60,13 @@ mkdir -p results
   python3 analysis/reference_experiment.py --compare results/relabellings-lean.csv
   python3 analysis/representation_experiment.py --compare results/representations-lean.csv
   node analysis/extended_checks.js
+  python3 analysis/independent_checks.py
   git diff --exit-code -- analysis/data analysis/figures
   lake build LeanGraphAssessment.StructuralTheory
   lake env lean analysis/lean-drafts/FinalColourIdentity.lean
   lake build representationTimings
   lake exe representationTimings
+  python3 analysis/independent_checks.py results/representation-timings.csv
   lake exe colouringExperiments --timings
 } 2>&1 | tee results/full-verification.log
 ```
@@ -80,3 +82,5 @@ Mathematical reasoning/accuracy: general mathematical arguments and reported com
 Implementation/reproducibility: baseline reportedly passes, new CSV and code retained, optional targets need actual compiler check. Retain workflow logs and ignored results/ in ZIP.
 Critical use of AI: document incorrect initial diagram, prior stale verification labels, corrected seed/order design, inability to compile locally, independent checks and human validation. Student must verify proofs and write own reflection; AI cannot establish intellectual ownership.
 Communication/presentation: 10 pages excluding references, no title page/contents. Focus on equivariance plus cost bounds (one table/figure), crown vs minimal witness and family probability (one figure/table), formal theorem and native timing only if verified. Keep code/raw data in repo. Do not claim a mark without the student report.
+
+Independent Python checker (analysis/independent_checks.py) actually executed locally: exact witness probability 1/14 and direct sequential membership scan agrees with both tripartite formulas for m=1,2,8,16,32,64. The optional timing-summary reader is not tested on actual native data because none exist. CI now regenerates the extended CSV/figure and rejects changes, then executes the independent checks. New CI results remain outstanding. The optional proof and timing targets deliberately remain outside the passing baseline checks until compiler output is available.
