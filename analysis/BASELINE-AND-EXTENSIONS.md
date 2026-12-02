@@ -84,3 +84,6 @@ Critical use of AI: document incorrect initial diagram, prior stale verification
 Communication/presentation: 10 pages excluding references, no title page/contents. Focus on equivariance plus cost bounds (one table/figure), crown vs minimal witness and family probability (one figure/table), formal theorem and native timing only if verified. Keep code/raw data in repo. Do not claim a mark without the student report.
 
 Independent Python checker (analysis/independent_checks.py) actually executed locally: exact witness probability 1/14 and direct sequential membership scan agrees with both tripartite formulas for m=1,2,8,16,32,64. The optional timing-summary reader is not tested on actual native data because none exist. CI now regenerates the extended CSV/figure and rejects changes, then executes the independent checks. New CI results remain outstanding. The optional proof and timing targets deliberately remain outside the passing baseline checks until compiler output is available.
+
+## Final-stage update
+See FINAL-REPORT-RESOURCES.md, COMPLEXITY.md and AI-ERROR-LOG.md. The newer consolidated verification script supersedes the earlier shell block. Latest CI not yet confirmed; named axiom audit added, final-colour proof still isolated. Sensitivity and controlled Q checks supplement this earlier dataset. No native timings yet.

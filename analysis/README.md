@@ -83,3 +83,6 @@ timings cannot be interpreted as the best achievable complexity of the abstract
 algorithm. Separately measure preprocessing and greedy work.
 
 For the new experiments run `node analysis/extended_checks.js`. The raw CSV, summary CSV and SVG are committed. See BASELINE-AND-EXTENSIONS.md for proofs of minimality, the two-cycle family probability, and a consolidated native verification/timing protocol.
+
+## Final verification and report resources
+See [FINAL-REPORT-RESOURCES.md](FINAL-REPORT-RESOURCES.md) (finding-to-evidence map, critical review, scope and consolidated commands), [COMPLEXITY.md](COMPLEXITY.md), [AI-ERROR-LOG.md](AI-ERROR-LOG.md), references.bib. Sensitivity data and figure regenerate with `node analysis/sensitivity.js`. Current Lean and timing status is provisional after the student-reported passing 5c217a7 baseline. Run `bash analysis/verify-final.sh` with pipefail and capture logs before submission. Do not submit a failing proof as verified.

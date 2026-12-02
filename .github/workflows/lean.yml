@@ -49,6 +49,7 @@ jobs:
           python3 analysis/independent_checks.py
       - name: Compile structural theorem drafts and witness
         run: |
+          set -o pipefail
           lake build +LeanGraphAssessment.StructuralTheory
           lake env lean analysis/lean-audit/Axioms.lean | tee axioms.log
           python3 analysis/audit_axioms.py axioms.log
