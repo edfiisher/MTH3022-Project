@@ -1,4 +1,5 @@
 import LeanGraphAssessment.Visualisation
+import LeanGraphAssessment.ColouringOrders
 
 /-! Start here: edit the graph and orders, then inspect each result in Infoview.
 Supplied definitions and reference checks live in LeanGraphAssessment/.
@@ -57,4 +58,12 @@ def myViewer := viewerData myGraph (by decide) (by decide)
 #eval (runGreedy profile (path 8) (List.finRange 8)).observation
 #eval (runGreedy profile (complete 6) (List.finRange 6)).observation
 -- For native running-time experiments, use: lake exe benchmarks
+-- Coursework: compare all three algorithms on the same graph.
+#eval (welshPowellOrder myGraph).map Fin.val
+#eval (smallestLastOrder myGraph).map Fin.val
+#eval coloursUsed (runWelshPowell ignore myGraph).colouring
+#eval coloursUsed (runSmallestLast ignore myGraph).colouring
+#eval (runWelshPowell profile myGraph).observation
+#eval (runSmallestLast profile myGraph).observation
+
 end Experiments
