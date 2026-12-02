@@ -39,7 +39,7 @@ mkdir -p ai-evidence/originals
 ```
 If there is no matching successful run, stop rather than reuse old markers. Alternatively run `set -o pipefail; mkdir -p results; bash analysis/verify-final.sh 2>&1 | tee results/full-verification.log` on a clean checkout, retaining the environment and all generated outputs. Only proceed on zero exit. In either case preserve original three sessions as above.
 
-Copy the real relevant conversation records (full prompts and responses, screenshots where relevant, earlier 5 Nov register if available) into ai-evidence/originals/. Copy this final conversation including the closure reply. The committed reconstruction is useful but does not replace original records. Redact only irrelevant/private information and label any redactions. Do not change tracked documents locally after verification; put additions in originals/ as untracked files (packaging includes them). Check evidence folder before packaging.
+Copy the real relevant conversation records (full prompts and responses, screenshots where relevant, earlier 5 Nov register if available) into ai-evidence/originals/. Copy this final conversation including the closure reply. Add the reviewed reconstruction and chronological index at the final evidence stage; reconstructed records do not replace original records. Redact only irrelevant/private information and label any redactions. Keep additions under the untracked ai-evidence/ directory until packaging, or commit them and obtain verification for the new HEAD. Packaging includes the reviewed evidence directory. Check evidence folder before packaging.
 
 ```bash
 python3 analysis/package_submission.py ../submission.zip ai-evidence
@@ -49,11 +49,7 @@ from pathlib import Path
 with ZipFile('../submission.zip') as z:
     assert z.testzip() is None
     names=set(z.namelist())
-    required=['ai-evidence/01-Initial-coursework-record.md',
-              'ai-evidence/02-Chronological-continuation.md',
-              'ai-evidence/03-Original-prompts-and-excerpts.md',
-              'ai-evidence/README.md','analysis/LEARNING-GUIDE.md',
-              'analysis/CLAIM-EVIDENCE.md','results/environment.txt',
+    required=['analysis/CLAIM-EVIDENCE.md','results/environment.txt',
               'results/full-verification.log','results/axioms-baseline.log',
               'results/representation-timings.csv','results/observer-overheads.csv',
               'results/strategy-timings.csv','results/relabellings-lean.csv',

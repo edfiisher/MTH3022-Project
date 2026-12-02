@@ -1,5 +1,5 @@
 # Final report resource pack and examiner review
-**Current status:** [FINAL-VERIFICATION.md](FINAL-VERIFICATION.md) records the exact successful integration commit 1780c83, all 16 passing named axiom reports, three native timing sessions and packaging verification. [CLAIM-EVIDENCE.md](CLAIM-EVIDENCE.md) is the final claim-to-evidence matrix. [LEARNING-GUIDE.md](LEARNING-GUIDE.md) is the student's study guide. [SUBMISSION.md](SUBMISSION.md) is the consolidated submission procedure.
+**Current status:** [FINAL-VERIFICATION.md](FINAL-VERIFICATION.md) records the exact successful integration commit 1780c83, all 16 passing named axiom reports, three native timing sessions and packaging verification. [CLAIM-EVIDENCE.md](CLAIM-EVIDENCE.md) is the final claim-to-evidence matrix. [SUBMISSION.md](SUBMISSION.md) is the consolidated submission procedure.
 
 Working evidence for the student's own report, not prose to submit. The implementation is frozen at the successful mathematical snapshot 1780c83. Closure documents do not alter executable Lean or proof statements. All timing runs are actual native data. General crown/minimality/probability/extrema remain paper proofs. Do not merge or force-push for submission.
 
