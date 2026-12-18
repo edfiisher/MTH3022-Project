@@ -15,3 +15,13 @@ name = "BenchmarkReporting"
 [[lean_exe]]
 name = "reportingTests"
 root = "BenchmarkReporting.Tests"
+
+
+[[lean_exe]]
+name = "colouringExperiments"
+root = "ColouringExperiments"
+
+# Native matched-representation experiment; verified in Actions run 46957088311.
+[[lean_exe]]
+name = "representationTimings"
+root = "RepresentationTimings"
