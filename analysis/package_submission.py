@@ -29,6 +29,8 @@ required = [
     'results/observer-overhead-summary.csv',
     'analysis/data/extended.csv', 'analysis/data/sensitivity.csv',
     'analysis/figures/joined-cycle-failure.svg',
+    'analysis/data/joined-cycle-replication.csv', 'analysis/data/joined-cycle-replication-blocks.csv',
+    'analysis/data/joined-cycle-stream-audit.csv', 'analysis/data/joined-cycle-exact.csv',
 ]
 for name in required:
     if not (root/name).is_file():

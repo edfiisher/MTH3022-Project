@@ -25,6 +25,8 @@ python3 analysis/transport_checks.py
 python3 analysis/independent_checks.py
 node analysis/extended_checks.js
 node analysis/sensitivity.js
+node analysis/joined_cycle_replication.js
+python3 analysis/joined_cycle_exact.py
 node analysis/native_summary.js
 git diff --exit-code -- analysis/data analysis/figures
 # Reject unexpected untracked generated analysis outputs as well.

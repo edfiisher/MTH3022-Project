@@ -1,0 +1,2 @@
+family,n,cycle_a,cycle_b,policy,rng,seed,trials,failures,rate,standard_error,wilson95_lower,wilson95_upper,theory,connector_first,draws,original_stream_state_overlap,adjacent_failure_pairs
+joined,9,4,4,step,xorshift32,1297369139,200000,14161,0.070805,0.0005735488295472322,0.06968908903701612,0.07193739799549809,0.07142857142857142,28431,3400000,0,1001

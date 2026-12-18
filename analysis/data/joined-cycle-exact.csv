@@ -1,0 +1,6 @@
+labelling,cycle_a,cycle_b,n,legal_orders,failing_orders,total_weight,connector_first_probability,conditional_failure_probability,failure_probability
+simulator,4,4,9,640,256,1,1/7,1/2,1/14
+historical-witness,4,4,9,640,256,1,1/7,1/2,1/14
+simulator,4,6,11,3712,1536,1,1/9,1/2,1/18
+simulator,4,8,13,19456,8192,1,1/11,1/2,1/22
+simulator,6,6,13,21504,9216,1,1/11,1/2,1/22
