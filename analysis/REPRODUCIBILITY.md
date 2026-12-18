@@ -2,7 +2,7 @@
 
 ## Environment and verification
 
-Run commands from the repository root with Bash on Linux (the supplied Codespace configuration or equivalent). Requirements: Git, Elan with the toolchain pinned in lean-toolchain (Lean 4.33.1), Python 3, Node.js, lscpu; authenticated GitHub CLI (gh) for artifact retrieval. No additional Lean packages or third-party Python/Node dependencies. Native timings require a quiet environment and compiled executables.
+Run commands from the repository root with Bash on Linux (the supplied Codespace configuration or equivalent). Requirements: Git, Elan with the toolchain pinned in lean-toolchain (Lean 4.33.1), Python 3.10 or later, Node.js 18 or later, lscpu; authenticated GitHub CLI (gh) for artifact retrieval. No additional Lean packages or third-party Python/Node dependencies. Native timings require a quiet environment and compiled executables.
 
 ```bash
 set -euo pipefail
@@ -10,7 +10,7 @@ mkdir -p results
 bash analysis/verify-final.sh 2>&1 | tee results/full-verification.log
 ```
 
-The script builds the library and experiment targets, executes reporting tests and cross-language comparisons, runs independent structural and sensitivity checks, regenerates committed CSVs/figures, checks the named axioms, runs native strategy and matched-representation benchmarks, and validates timing outputs. It writes baseline and final commit markers. Run from a clean checkout with an empty results/ (move an existing results/ outside the repository first). A nonzero exit is a failure, not a verification certificate. Runtime samples naturally vary between runs; deterministic analysis/data and analysis/figures must match exactly. The two CI workflows run the same deterministic checks, with full native experiments and a synthetic archive fixture in final-technical.yml.
+The script builds the library and experiment targets, executes reporting tests and cross-language comparisons, runs independent structural, sensitivity, exact-enumeration and replication checks, regenerates committed CSVs/figures, checks the named axioms, runs native strategy and matched-representation benchmarks, and validates timing outputs. It writes baseline and final commit markers. Run from a clean checkout with an empty results/ (move an existing results/ outside the repository first). A nonzero exit is a failure, not a verification certificate. Runtime samples naturally vary between runs; deterministic analysis/data and analysis/figures must match exactly. The two CI workflows run the same deterministic checks, with full native experiments and a synthetic archive fixture in final-technical.yml.
 
 ### Individual commands
 
@@ -25,12 +25,28 @@ The script builds the library and experiment targets, executes reporting tests a
 | python3 analysis/transport_checks.py | Transport and representation checks |
 | python3 analysis/independent_checks.py | Exact probability and tripartite counts |
 | node analysis/extended_checks.js | Extended per-execution CSV, summary and representation-spread.svg |
-| node analysis/sensitivity.js | Seed/cell counts, aggregate and joined-cycle-failure.svg |
+| node analysis/sensitivity.js | Original seed/cell counts and aggregate (unchanged) |
+| node analysis/joined_cycle_replication.js | Separate 200,000-trial n=9 check, block counts, stream audit and joined-cycle-failure.svg |
+| python3 analysis/joined_cycle_exact.py | Exact weighted deletion enumeration; independent replay of all 20 replication blocks and original n=9 step batches; statistics check |
 | node analysis/native_summary.js | Primary native comparison CSV and SVG (from archived summaries) |
 | lake build +LeanGraphAssessment.RepresentationTheory; lake env lean analysis/lean-audit/Axioms.lean | Formal theorem audit (pipe to log and run audit_axioms.py) |
 | lake exe representationTimings; python3 analysis/timing_analysis.py | Raw paired/overhead timings, validated summaries and SVG |
 | lake exe colouringExperiments --timings | Raw phase timings and toolchain |
 | lake exe benchmarks --fresh | Supplied native benchmarks with a new active dataset |
+
+### Joined-cycle probability verification only
+
+No Lean installation is needed for these checks. From the repository root:
+
+```bash
+node analysis/sensitivity.js
+node analysis/joined_cycle_replication.js
+python3 analysis/independent_checks.py
+python3 analysis/joined_cycle_exact.py
+git diff --exit-code -- analysis/data analysis/figures
+```
+
+The first command regenerates the original sensitivity CSVs; the second uses their results and the same simulator to regenerate the separate replication CSV, 20 block records, original-stream overlap audit and the updated figure. The third checks the historical witness's exact probability, and the fourth enumerates both labellings and further cycle pairs with exact rational weights and independently replays the seed streams. The replication uses the fixed initial seed 1297369139 (0x4d544833), one continuous xorshift32 stream, and exactly 200,000 trials; expected count 14,161. The block states permit replay without reseeding the original execution. All datasets and both policies from the original experiments are retained. The scripts use no external dependencies.
 
 The supplied benchmark CLI supports `--output results/my-experiment.csv` and `--help`; ordinary runs append to the active dataset. See [EXPERIMENTS.md](EXPERIMENTS.md) for timing protocols and interpretation.
 
@@ -87,6 +103,11 @@ with ZipFile('../submission.zip') as z:
               'analysis/COMPLEXITY.md','analysis/REPRODUCIBILITY.md',
               'analysis/ARTIFACT-MANIFEST.tsv','analysis/references.bib',
               'analysis/data/native-all-three-runs.csv',
+              'analysis/data/joined-cycle-replication.csv',
+              'analysis/data/joined-cycle-replication-blocks.csv',
+              'analysis/data/joined-cycle-stream-audit.csv',
+              'analysis/data/joined-cycle-exact.csv',
+              'analysis/figures/joined-cycle-failure.svg',
               'analysis/figures/native-paired-replication.svg',
               'results/environment.txt','results/full-verification.log',
               'results/axioms-baseline.log','results/representation-timings.csv',
